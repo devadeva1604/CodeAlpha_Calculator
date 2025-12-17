@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CodeAlpha Calculator</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    font-family:Arial, sans-serif;
+}
+.calculator{
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    width:300px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.6);
+}
+#display{
+    width:100%;
+    height:55px;
+    font-size:22px;
+    text-align:right;
+    margin-bottom:15px;
+    border:none;
+    border-radius:10px;
+    padding:10px;
+    box-sizing:border-box;
+}
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+button{
+    padding:15px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#2d2d2d;
+    color:white;
+}
+button:hover{background:#444;}
+.operator{background:#ff9800;}
+.equal{
+    background:#4caf50;
+    grid-column:span 2;
+}
+.clear{background:#f44336;}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input id="display" readonly>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="append('%')">%</button>
+        <button onclick="append('/')">÷</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+    </div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function append(value){
+    display.value += value;
+}
+
+function clearDisplay(){
+    display.value = "";
+}
+
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    }catch{
+        display.value = "Error";
+    }
+}
+
+/* Keyboard Support */
+document.addEventListener("keydown", function(e){
+    if("0123456789+-*/.%".includes(e.key)){
+        append(e.key);
+    }
+    if(e.key === "Enter"){
+        calculate();
+    }
+    if(e.key === "Backspace"){
+        display.value = display.value.slice(0, -1);
+    }
+});
+</script>
+
+</body>
+</html>
